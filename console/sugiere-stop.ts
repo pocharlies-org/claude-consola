@@ -16,8 +16,16 @@ async function readStdin(): Promise<string> {
 }
 
 async function main(): Promise<void> {
-  const hook = JSON.parse((await readStdin()) || "{}") as { session_id?: string; transcript_path?: string };
+  const hook = JSON.parse((await readStdin()) || "{}") as {
+    session_id?: string;
+    transcript_path?: string;
+    hook_event_name?: string;
+  };
   if (!hook.transcript_path) return;
+  // En Orca nadie lee la sugerencia de una mesa, un run de automatización o un worker, y cada
+  // una ocupa un slot del residente. Solo el Stop se calla ahí; `/sugiere` a mano responde en cualquier sesión.
+  const sinPersona = ["ORCA_BOT_TOOLS_TOKEN", "COMPANY_BOT", "ORCA_TERMINAL_HANDLE"].some((k) => process.env[k]);
+  if (hook.hook_event_name === "Stop" && sinPersona) return;
   let lines: string[];
   try {
     lines = readFileSync(hook.transcript_path, "utf8").split("\n").filter((l) => l.trim());
