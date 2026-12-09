@@ -1,12 +1,12 @@
 # Arquitectura de claude-consola
 
 Claude Code en la terminal con lo que Paseo enseña en sus píldoras. No es un plugin que cargue Paseo: `install/install.sh`
-deja la config de Claude Code del host (`~/.claude/settings.json`, `~/.claude/commands/`) apuntando a esta copia.
+deja la config de Claude Code del host (`~/.claude/settings.json`) apuntando a esta copia.
 
 ## Dónde corre
 
 Cualquier host con Claude Code: el pod de sesiones del clúster y Macs fuera de él. Lo que cambia por host (la URL del
-servicio sugiere, la del panel de enrutado) no va en el repo: el instalador lo hornea en los comandos que escribe.
+panel de enrutado) no va en el repo: el instalador la hornea en el comando que escribe.
 
 ## Componentes
 
@@ -14,7 +14,6 @@ servicio sugiere, la del panel de enrutado) no va en el repo: el instalador lo h
 |---|---|---|
 | `statusline/claude-statusline-panel` | Pinta la barra con lo que hay en `~/.cache/claude-consola/<host>` (por host: dos máquinas pueden compartir home). No lee red ni clúster | Claude Code, en cada cambio de la conversación |
 | `console/ttl-stop.ts` | Lee el TTL de la ruta del panel (`$NEXUS_URL/session/{sid}`) y deja `ttl/<sid>` = plan y caducidad | Hook `Stop` (una vez por turno) |
-| `console/sugiere-stop.ts` | Pide la sugerencia de siguiente mensaje al servicio sugiere | Hook `Stop` (no en una mesa, run de automatización o worker de Orca) y `/sugiere` |
 | `console/vigia.py` | El único borde con el clúster y el bus. Uno por host (flock); escribe `cd-<motor>`, `ci/<clave>` y sus `.estado` | Lo arranca la barra si su pid no es un vigía vivo |
 
 ## El vigía
@@ -39,7 +38,7 @@ servicio sugiere, la del panel de enrutado) no va en el repo: el instalador lo h
 ## Dependencias
 
 Hacia fuera: el API de Kubernetes (watch de Applications), el bus de Synapse (`events`/`webhook.github.received`), GitHub
-por `gh` (solo tras un evento), el panel de enrutado (solo en el `Stop`) y el servicio sugiere. Nadie depende de este
+por `gh` (solo tras un evento), y el panel de enrutado (solo en el `Stop`). Nadie depende de este
 repo. Sin `python3`, `kubectl`, `pika`, `gh` o la clave del bus, su segmento no sale: nunca hay un sondeo de reserva.
 
 ## Tests
