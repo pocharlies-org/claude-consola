@@ -1,8 +1,8 @@
 # claude-consola
 
-Claude Code en la terminal con lo que ya ves en Paseo. Todo lo visual, sobre el mismo sistema de siempre: la sugerencia
-la produce el servicio `sugiere` del clúster (el mismo de la píldora del composer, mismo cuerpo de petición), y la barra
-usa las mismas fuentes que las píldoras de Paseo.
+Claude Code en la terminal con lo que ya ves en Paseo: la barra usa las mismas fuentes que las píldoras de Paseo. La
+sugerencia del siguiente mensaje es la nativa del propio CLI; la de reserva del servicio `sugiere` (hook `Stop` y `/sugiere`)
+se retiró y el instalador quita lo que dejaron versiones anteriores.
 
 - **Barra de estado** (`statusLine`): etiqueta del modelo (🟢 LOCAL / 🔵 ANTHROPIC), TTL de la ruta (🟣 local 🟢 >5 min
   🟡 ≤5 min 🔴 sin caché), descuento nocturno de Alibaba 🌙 (solo con modelo `alibaba-*`), CI del PR de la rama actual
@@ -14,10 +14,6 @@ usa las mismas fuentes que las píldoras de Paseo.
   lo arranca la barra si no está vivo), que mantiene un watch de Kubernetes sobre las Applications de ArgoCD (y las
   Kustomizations, HelmReleases y GitRepositories de Flux) y una cola en el bus de Synapse con los webhooks de GitHub: con cada evento
   de un repo relee con `gh` la PR de las ramas que la barra está mirando. Sin bus no hay segmento CI.
-- **Sugerencia al acabar el turno** (hook `Stop`): si el servicio propone un siguiente mensaje, sale como
-  `💡 Sugerencia: …` en el terminal. Silencioso por diseño: servicio mudo, sin turno del asistente o fuera de
-  presupuesto → nada, y la sesión no se bloquea.
-- **`/sugiere`**: la sugerencia bajo demanda, sin esperar al final del turno.
 
 ## Instalación
 
@@ -34,14 +30,12 @@ un kubeconfig que pueda hacer `watch` de Applications (CD), y para CI `gh` con s
 y la clave del usuario RabbitMQ de pr-watch en `~/.company/synapse/credentials/synapse_pr_watch.rmq.password` (fuera del
 clúster, la URL entera en `PR_WATCH_RMQ_URL`).
 
-**URLs por host** — el repo no lleva direcciones de casa; el instalador las hornea en los comandos de los hooks `Stop`
-(`SUGIERE_URL` en el de sugiere, `NEXUS_URL` en el del TTL) y en `/sugiere`:
+**URL por host** — el repo no lleva direcciones de casa; el instalador la hornea en el comando del hook `Stop` del TTL:
 
 ```sh
-SUGIERE_URL=https://… NEXUS_URL=https://… bash install/install.sh
+NEXUS_URL=https://… bash install/install.sh
 ```
 
-- `SUGIERE_URL` — el servicio `sugiere` cuando el host no está dentro del clúster (por defecto `http://sugiere.llm.svc:8080`).
 - `NEXUS_URL` — el panel de enrutado que lee el hook `Stop` del TTL (sin él no se instala ese hook y la barra no pinta TTL).
 
 ## Desarrollo

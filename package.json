@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Claude Code en la consola: barra de estado, hook Stop de sugiere y comando /sugiere, con instalador por host.",
+  "description": "Claude Code en la consola: barra de estado y hook Stop del TTL, con instalador por host.",
   "license": "MIT",
   "files": [
     "paseo-plugin.json",
