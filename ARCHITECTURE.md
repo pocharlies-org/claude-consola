@@ -1,6 +1,6 @@
 # Arquitectura de claude-consola
 
-Claude Code en la terminal con lo que Paseo enseña en sus píldoras. No es un plugin que cargue Paseo: `install/install.sh`
+Claude Code en la terminal con barra de estado (TTL, descuento nocturno, CI y CD). No es un plugin de ninguna app: `install/install.sh`
 deja la config de Claude Code del host (`~/.claude/settings.json`) apuntando a esta copia.
 
 ## Dónde corre
@@ -20,7 +20,7 @@ panel de enrutado) no va en el repo: el instalador la hornea en el comando que e
 
 - **CD**: un watch de Kubernetes por recurso (`kubectl get --raw …?watch=1`): Applications de ArgoCD; Kustomizations,
   HelmReleases y GitRepositories de Flux, unidas por su `sourceRef` (el del chart en las HelmReleases); un recurso que el
-  clúster no sirve cuenta como vacío. Misma semántica que el watch del plugin paseo-argocd: lista inicial por
+  clúster no sirve cuenta como vacío. Semántica del watch: lista inicial por
   `sendInitialEvents` con bookmark de fin, reanuda por `resourceVersion`, un 410 relista y quita lo borrado mientras no
   estaba. Solo escribe cuando cambia lo que pinta la barra: el reconcile que reescribe el objeto no cuenta. Un recurso
   que el clúster no sirve (`NotFound`) no se reintenta; si no sirve ninguno de los de un motor, el motor queda en `no`.

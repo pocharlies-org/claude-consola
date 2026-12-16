@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# statusLine de Claude Code: etiqueta del modelo + los segmentos de las píldoras de Paseo. Cada segmento falla en
+# statusLine de Claude Code: etiqueta del modelo + los segmentos (TTL, descuento, CI, CD). Cada segmento falla en
 # silencio: sin dato, sin segmento. La barra no sondea nada: pinta lo que dejan los eventos en $ESTADO.
 #   TTL  — lo escribe el hook Stop (console/ttl-stop.ts) una vez por turno. 🟣 local 🟢 >5min 🟡 ≤5min 🔴 sin caché
 #   🌙   — descuento nocturno Alibaba (22:00–08:00 UTC+8), solo con modelo alibaba-*: reloj puro, sin E/S
@@ -51,7 +51,7 @@ esac
   printf '%s %s' "$tono" "$lab"
 ) > "$d/ttl" 2>/dev/null &
 
-# Descuento Alibaba (ventana y % de la píldora paseo-descuento; hora de facturación UTC+8)
+# Descuento Alibaba (ventana y %; hora de facturación UTC+8)
 (
   [[ $id == alibaba-* ]] || exit 0
   pct=; [[ $id =~ (ds|deepseek) ]] && pct=50
