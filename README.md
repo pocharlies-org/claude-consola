@@ -1,6 +1,6 @@
 # claude-consola
 
-Claude Code en la terminal con lo que ya ves en Paseo: la barra usa las mismas fuentes que las píldoras de Paseo. La
+Claude Code en la terminal con barra de estado (TTL, descuento nocturno, CI y CD ArgoCD/Flux). La
 sugerencia del siguiente mensaje es la nativa del propio CLI; la de reserva del servicio `sugiere` (hook `Stop` y `/sugiere`)
 se retiró y el instalador quita lo que dejaron versiones anteriores.
 
@@ -46,7 +46,7 @@ Diseño y dependencias: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Publicación
 
-Como en los demás plugins de la org (patrón `paseo-agentes`): rama + PR contra `main`, CI verde, squash. Los hosts se
+Como en los demás repos de la org: rama + PR contra `main`, CI verde, squash. Los hosts se
 actualizan con `git pull` en su clon y volviendo a pasar el instalador, que para el vigía viejo (la barra arranca el
 nuevo en el siguiente repintado).
 

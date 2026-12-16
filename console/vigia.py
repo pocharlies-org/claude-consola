@@ -2,8 +2,7 @@
 """vigia.py — el único borde de la barra con lo que cambia fuera de la sesión: CD y CI llegan por eventos, nadie sondea.
 
 Uno por host (flock en <estado>/vigia.lock; <estado> = ~/.cache/claude-consola/<host>); lo arranca la barra cuando no está vivo y no tiene más ciclo de vida que el host.
-- CD: un watch de Kubernetes por recurso — Applications de ArgoCD; Kustomizations, HelmReleases y GitRepositories de Flux — como el de
-  paseo-argocd: lista inicial por sendInitialEvents con bookmark de fin, reanuda por resourceVersion, 410 relista. Escribe
+- CD: un watch de Kubernetes por recurso — Applications de ArgoCD; Kustomizations, HelmReleases y GitRepositories de Flux; lista inicial por sendInitialEvents con bookmark de fin, reanuda por resourceVersion, 410 relista. Escribe
   <estado>/cd-<motor> (`<url del repo>\t<app>\t<estado>` por app) solo cuando cambia lo que pinta la barra, y
   <estado>/cd-<motor>.estado: `ok`, `caido <por qué>` o `no` (sin kubectl o el clúster no sirve ninguno de sus recursos).
 - CI: una cola propia en el bus de Synapse (`webhook.github.received`, la misma entrada de GitHub que despierta al

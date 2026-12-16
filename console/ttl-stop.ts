@@ -1,5 +1,5 @@
 // Hook `Stop`: el TTL de la caché de la ruta se lee una vez por turno —el evento tras el que empieza a correr— y no en cada
-// repintado de la barra. Misma fuente que la píldora de Paseo (`$NEXUS_URL/session/{sid}`, el panel de enrutado); la barra
+// repintado de la barra. Fuente: `$NEXUS_URL/session/{sid}`, el panel de enrutado; la barra
 // cuenta atrás desde lo que esto deja en `<estado>/ttl/<sid>`: `<plan> <caduca, epoch s>`, o `<plan> -` sin caché.
 // Silencioso por diseño: sin NEXUS_URL, sin sesión o con el panel mudo queda el último valor y la sesión no se bloquea.
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";

@@ -6,7 +6,6 @@
   "description": "Claude Code en la consola: barra de estado y hook Stop del TTL, con instalador por host.",
   "license": "MIT",
   "files": [
-    "paseo-plugin.json",
     "README.md",
     "console/",
     "statusline/",
